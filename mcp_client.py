@@ -61,9 +61,10 @@ def create_graph(tools: list):
         MessagesPlaceholder("messages")
     ])
 
+    # Pipe them together to create the chat LLM
     chat_llm = prompt_template | llm_with_tools
 
-    # Define chat node
+    # Define chat node that will use the chat LLM
     def chat_node(state: State) -> State:
         response = chat_llm.invoke({"messages": state["messages"]})
         return {"messages": [response]}
